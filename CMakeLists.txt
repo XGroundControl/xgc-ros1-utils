@@ -6,7 +6,7 @@ find_package(catkin REQUIRED COMPONENTS
   rosgraph_msgs
 )
 find_package(Eigen3 REQUIRED)
-find_package(xgc2_state_machine 0.2.0 REQUIRED CONFIG COMPONENTS workers)
+find_package(xgc_state_machine 0.2.0 REQUIRED CONFIG COMPONENTS workers)
 
 catkin_package(
   INCLUDE_DIRS include
@@ -34,13 +34,13 @@ if(CATKIN_ENABLE_TESTING)
     target_compile_features(${PROJECT_NAME}_headers_test PUBLIC cxx_std_17)
     target_link_libraries(${PROJECT_NAME}_headers_test
       ${catkin_LIBRARIES}
-      xgc2_state_machine::workers
+      xgc_state_machine::workers
     )
   endif()
   add_executable(${PROJECT_NAME}_owner_scheduling_test test/owner_scheduling_test.cpp)
   target_compile_features(${PROJECT_NAME}_owner_scheduling_test PRIVATE cxx_std_17)
   target_include_directories(${PROJECT_NAME}_owner_scheduling_test PRIVATE ${GTEST_INCLUDE_DIRS})
   target_link_libraries(${PROJECT_NAME}_owner_scheduling_test
-    ${catkin_LIBRARIES} ${GTEST_LIBRARIES} xgc2_state_machine::workers)
+    ${catkin_LIBRARIES} ${GTEST_LIBRARIES} xgc_state_machine::workers)
   add_rostest(test/owner_scheduling.test DEPENDENCIES ${PROJECT_NAME}_owner_scheduling_test)
 endif()

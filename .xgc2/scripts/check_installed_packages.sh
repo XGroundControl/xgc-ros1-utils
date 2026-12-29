@@ -18,6 +18,15 @@ test ! -e "${PREFIX}/include/ros1_utils/vrpn_topics.h"
 test ! -e "${PREFIX}/include/controller_runtime/time/loop_controller.h"
 test ! -e "${PREFIX}/include/control_utils/ugv_identification.h"
 test ! -e "${PREFIX}/lib/libros1_utils_ugv_identification.so"
+cmake_extra="${PREFIX}/share/ros1_utils/cmake/ros1_utils-state-machine.cmake"
+test -f "${cmake_extra}"
+grep -Fq 'find_package(xgc_state_machine 0.2.0 REQUIRED CONFIG COMPONENTS workers)' "${cmake_extra}"
+grep -Fq '${XGC_STATE_MACHINE_INCLUDE_DIRS}' "${cmake_extra}"
+grep -Fq 'xgc_state_machine::workers' "${cmake_extra}"
+if grep -Eiq 'xgc2_state_machine' "${PREFIX}/share/ros1_utils/cmake/"*.cmake; then
+  echo "retired xgc2_state_machine reference remains in installed ros1_utils CMake files" >&2
+  exit 1
+fi
 
 downstream_ws="$(mktemp -d)"
 cleanup() {
@@ -32,7 +41,7 @@ cat > "${downstream_ws}/src/ros1_utils_downstream_smoke/package.xml" <<'EOF'
   <name>ros1_utils_downstream_smoke</name>
   <version>0.0.0</version>
   <description>Downstream compile smoke test for ros1_utils deb exports.</description>
-  <maintainer email="apt@xgroundcontrol.com">XGC2</maintainer>
+  <maintainer email="apt@xgroundcontrol.com">XGroundControl Maintainers</maintainer>
   <license>MIT</license>
   <buildtool_depend>catkin</buildtool_depend>
   <depend>roscpp</depend>
@@ -47,6 +56,28 @@ project(ros1_utils_downstream_smoke)
 find_package(catkin REQUIRED COMPONENTS
   ros1_utils
 )
+
+if(NOT TARGET xgc_state_machine::workers)
+  message(FATAL_ERROR "ros1_utils must export xgc_state_machine::workers")
+endif()
+if(xgc2_state_machine_FOUND)
+  message(FATAL_ERROR "ros1_utils must not resolve retired xgc2_state_machine")
+endif()
+if(TARGET xgc2_state_machine::workers)
+  message(FATAL_ERROR "ros1_utils must not expose retired target xgc2_state_machine::workers")
+endif()
+list(FIND ros1_utils_LIBRARIES "xgc_state_machine::workers" _ros1_utils_sm_idx)
+if(_ros1_utils_sm_idx EQUAL -1)
+  message(FATAL_ERROR "ros1_utils_LIBRARIES missing xgc_state_machine::workers")
+endif()
+list(FIND ros1_utils_LIBRARIES "xgc2_state_machine::workers" _ros1_utils_legacy_idx)
+if(NOT _ros1_utils_legacy_idx EQUAL -1)
+  message(FATAL_ERROR "ros1_utils_LIBRARIES still references retired xgc2_state_machine::workers")
+endif()
+find_package(xgc2_state_machine QUIET CONFIG)
+if(xgc2_state_machine_FOUND)
+  message(FATAL_ERROR "retired xgc2_state_machine CMake package must not be discoverable")
+endif()
 
 catkin_package()
 

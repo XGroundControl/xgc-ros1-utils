@@ -1,6 +1,6 @@
 apt:
   depends:
-  - libxgc-state-machine-dev (>= 0.2.0-4~)
+  - libxgc-state-machine-dev (>= 0.2.0-7~)
   distribution: bionic,focal
   install:
   - ros-melodic-xgc-ros1-utils
@@ -27,8 +27,8 @@ ownership:
 release:
   ref: main
   apt_versions:
-    bionic: 1.1.1-12
-    focal: 1.1.1-12
+    bionic: 1.1.1-13
+    focal: 1.1.1-13
   dependency_policy:
     xgc-state-machine: rebuild
   repository: XGroundControl/xgc-ros1-utils
@@ -43,4 +43,4 @@ summary: ROS1 headers for parameters, namespaces, scheduling and topic statistic
 usage:
   install: sudo apt install ros-${ROS_DISTRO}-xgc-ros1-utils
   smoke_test: rospack find ros1_utils
-version: 1.1.1-12
+version: 1.1.1-13

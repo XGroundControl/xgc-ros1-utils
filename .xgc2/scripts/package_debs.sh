@@ -94,8 +94,8 @@ Priority: optional
 Architecture: ${ARCH}
 Conflicts: ros-${ROS_DISTRO}-xgc2-ros1-utils
 Replaces: ros-${ROS_DISTRO}-xgc2-ros1-utils
-Maintainer: XGC <apt@xgroundcontrol.com>
-Depends: libeigen3-dev, ros-${ROS_DISTRO}-roscpp, ros-${ROS_DISTRO}-rosgraph-msgs, libxgc-state-machine-dev (>= 0.2.0-4~)
+Maintainer: XGroundControl Maintainers <apt@xgroundcontrol.com>
+Depends: libeigen3-dev, ros-${ROS_DISTRO}-roscpp, ros-${ROS_DISTRO}-rosgraph-msgs, libxgc-state-machine-dev (>= 0.2.0-7~)
 Description: XGC ROS1 utility headers
  Header package for ROS1-coupled parameter, namespace, and topic
  quality helpers.
