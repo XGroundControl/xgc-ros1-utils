@@ -1,0 +1,32 @@
+{
+  "schema": "xgc.interfaces.v1",
+  "owner": "xgc-ros1-utils",
+  "provides": [
+    {
+      "id": "ros1.utils.noetic",
+      "major": 1,
+      "definition": "include/ros1_utils/adaptive_owner_loop.h",
+      "test": "test/ros1_utils_headers_test.cpp",
+      "artifact": "ros-noetic-xgc-ros1-utils"
+    }
+  ],
+  "consumes": [
+    {
+      "id": "state-machine.owner-loop",
+      "major": 1,
+      "owner": "xgc-state-machine",
+      "minimum": "libxgc-state-machine-dev",
+      "phases": [
+        "build"
+      ],
+      "surface": "headers",
+      "install": "none",
+      "release": "rebuild",
+      "callsite": "include/ros1_utils/adaptive_owner_loop.h",
+      "test": "test/ros1_utils_headers_test.cpp",
+      "producer_output": "libxgc-state-machine-dev",
+      "ci_input": true,
+      "requires": true
+    }
+  ]
+}

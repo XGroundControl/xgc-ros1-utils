@@ -1,0 +1,46 @@
+apt:
+  depends:
+  - libxgc-state-machine-dev (>= 0.2.0-4~)
+  distribution: bionic,focal
+  install:
+  - ros-melodic-xgc-ros1-utils
+  - ros-noetic-xgc-ros1-utils
+  package_distributions:
+    ros-melodic-xgc-ros1-utils:
+    - bionic
+    ros-noetic-xgc-ros1-utils:
+    - focal
+  packages:
+  - ros-melodic-xgc-ros1-utils
+  - ros-noetic-xgc-ros1-utils
+id: xgc-ros1-utils
+kind: ros1-apt
+name: ROS1 Utils
+ownership:
+  paths:
+  - /opt/ros/melodic/share/ros1_utils
+  - /opt/ros/melodic/include/ros1_utils
+  - /opt/ros/noetic/share/ros1_utils
+  - /opt/ros/noetic/include/ros1_utils
+  - /usr/share/doc/ros-melodic-xgc-ros1-utils
+  - /usr/share/doc/ros-noetic-xgc-ros1-utils
+release:
+  ref: main
+  apt_versions:
+    bionic: 1.1.1-12
+    focal: 1.1.1-12
+  dependency_policy:
+    xgc-state-machine: rebuild
+  repository: XGroundControl/xgc-ros1-utils
+  requires:
+  - xgc-state-machine
+ros:
+  distro: melodic,noetic
+  packages:
+  - ros1_utils
+schema: xgc2.product.v1
+summary: ROS1 headers for parameters, namespaces, scheduling and topic statistics.
+usage:
+  install: sudo apt install ros-${ROS_DISTRO}-xgc-ros1-utils
+  smoke_test: rospack find ros1_utils
+version: 1.1.1-12
