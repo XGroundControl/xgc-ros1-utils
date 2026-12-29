@@ -46,12 +46,12 @@ jobs:
             arch: amd64
             distribution: bionic
             runner: ubuntu-latest
-            image: ghcr.io/xgc-team/xgc2-images/xgc2-build-bionic-ros-melodic:1.0.1@sha256:08244a1fcb7a4bce4e47afae294143addec334412a0bd3d1136a4e306fb39656
+            image: ghcr.io/xgc-team/xgc2-images/xgc2-build-bionic-ros-melodic:1.0.3@sha256:947b08805e97b52dc4fcbd72659af70b3c2de17eb47400815d88bb1f90cbd8ab
           - name: arm64-bionic
             arch: arm64
             distribution: bionic
             runner: ubuntu-24.04-arm
-            image: ghcr.io/xgc-team/xgc2-images/xgc2-build-bionic-ros-melodic:1.0.1@sha256:08244a1fcb7a4bce4e47afae294143addec334412a0bd3d1136a4e306fb39656
+            image: ghcr.io/xgc-team/xgc2-images/xgc2-build-bionic-ros-melodic:1.0.3@sha256:947b08805e97b52dc4fcbd72659af70b3c2de17eb47400815d88bb1f90cbd8ab
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
